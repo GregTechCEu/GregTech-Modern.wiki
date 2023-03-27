@@ -96,5 +96,20 @@ public void onNeighborChanged(Block block, BlockPos fromPos, boolean isMoving) {
 I know the code is a kinda long, but it's for performance, and thanks to the SyncData system, we've eliminated a lot of synchronization code, so please sacrifice a little for performance.
 
 ## How to setup OverClocking and Parallel Logic
+To improve its generality, RecipeLogic has been rewritten from 1.12 to support inputs and outputs other than eu, item, and fluid.
+The new RecipeLogic no longer handles overclocked and parallel logic, but instead delegates it to the machine via:
+```java
+    /**
+     * Override it to modify recipe on the fly e.g. applying overclock, change chance, etc
+     * @param recipe recipe from detected from GTRecipeType
+     * @return modified recipe.
+     *         null -- this recipe is unavailable
+     */
+    @Nullable
+    default GTRecipe modifyRecipe(GTRecipe recipe) {
+        return recipe;
+    }
+```
+
 
 
