@@ -95,5 +95,6 @@ public void onNeighborChanged(Block block, BlockPos fromPos, boolean isMoving) {
 ```
 I know the code is a kinda long, but it's for performance, and thanks to the SyncData system, we've eliminated a lot of synchronization code, so please sacrifice a little for performance.
 
-
+## How to use SyncData annotations?
+You don'
 
