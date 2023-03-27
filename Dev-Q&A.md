@@ -97,7 +97,7 @@ I know the code is a kinda long, but it's for performance, and thanks to the Syn
 
 ## How to setup OverClocking and Parallel Logic
 To improve its generality, RecipeLogic has been rewritten from 1.12 to support inputs and outputs other than eu, item, and fluid.
-The new RecipeLogic no longer handles overclocked and parallel logic, but instead delegates it to the machine via:
+The new RecipeLogic no longer handles overclocked and parallel logic, but instead delegates it to the machine via `IRecipeLogicMachine`:
 ```java
     /**
      * Override it to modify recipe on the fly e.g. applying overclock, change chance, etc
@@ -106,10 +106,35 @@ The new RecipeLogic no longer handles overclocked and parallel logic, but instea
      *         null -- this recipe is unavailable
      */
     @Nullable
-    default GTRecipe modifyRecipe(GTRecipe recipe) {
-        return recipe;
-    }
+    GTRecipe modifyRecipe(GTRecipe recipe);
 ```
-
+In general, a simple electric overclocking can be done this way. For details, see `OverclockingLogic` and `RecipeHelper`
+```java
+public @Nullable GTRecipe modifyRecipe(GTRecipe recipe) {
+    if (RecipeHelper.getRecipeEUtTier(recipe) > getTier()) {
+        return null;
+    }
+    return RecipeHelper.applyOverclock(getDefinition().getOverclockingLogic(), recipe, getMaxVoltage());
+}
+```
+Parallel is also not complicated to implement. Let's take the `generator` as an example
+```java
+public @Nullable GTRecipe modifyRecipe(GTRecipe recipe) {
+    var EUt = RecipeHelper.getOutputEUt(recipe); // get the eut of the recipe
+    if (EUt > 0) {
+        // calculate the max parallel limitation.
+        var maxParallel = (int)(Math.min(energyContainer.getOutputVoltage(), GTValues.V[overclockTier]) / EUt);
+        while (maxParallel > 0) {
+            var copied = recipe.copy(ContentModifier.multiplier(maxParallel)); // copy and apply parallel, it will affect all recipes' contents and duration time.
+            if (copied.matchRecipe(this)) { // If the machine has enough ingredients, return copied recipe.
+                copied.duration = copied.duration / maxParallel; // we dont need to modify duration.
+                return copied;
+            }
+            maxParallel /= 2; //Trying to halve the number of parallelism,
+        }
+    }
+    return null;
+}
+```
 
 
