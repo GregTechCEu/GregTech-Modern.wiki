@@ -136,5 +136,22 @@ public @Nullable GTRecipe modifyRecipe(GTRecipe recipe) {
     return null;
 }
 ```
-
+## How to deal with fluid bucket amount?
+Make sure you use the correct units for fluid.
+```java
+FluidHelper.getBucket(); // return 1000 for forge.  return 81000 for fabric.
+```
+## How do I access the capability of blocks and items?
+Fabric has got capability sys, but you can access like this.
+```java
+FluidTransferHelper.getFluidTransfer(...);
+ItemTransferHelper.getItemTransfer(...);
+GTCapabilityHelper.getRecipeLogic(...)
+GTCapabilityHelper.getControllable(...)
+GTCapabilityHelper.getCoverable(...)
+GTCapabilityHelper.getToolable(...)
+GTCapabilityHelper.getWorkable(...)
+GTCapabilityHelper.getElectricItem(...)
+GTCapabilityHelper.getEnergyContainer(...)
+```
 
