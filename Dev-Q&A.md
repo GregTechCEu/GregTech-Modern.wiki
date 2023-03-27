@@ -93,10 +93,10 @@ public void onNeighborChanged(Block block, BlockPos fromPos, boolean isMoving) {
 }
 
 ```
-I know the code is a kinda long, but it's for performance, and thanks to the SyncData system, we've eliminated a lot of synchronization code, so please sacrifice a little for performance.
+I know the code is a kinda long, but it's for performance, and thanks to the SyncData system, we've eliminated a lot of synchronization code, so please sacrifice a little for better performance.
 
 ## How to setup OverClocking and Parallel Logic
-To improve its generality, RecipeLogic has been rewritten from 1.12 to support inputs and outputs other than eu, item, and fluid.
+To improve its generality, RecipeLogic has been rewritten from 1.19 to support inputs and outputs other than eu, item, and fluid.
 The new RecipeLogic no longer handles overclocked and parallel logic, but instead delegates it to the machine via `IRecipeLogicMachine`:
 ```java
     /**
@@ -142,7 +142,7 @@ Make sure you use the correct units for fluid.
 FluidHelper.getBucket(); // return 1000 for forge.  return 81000 for fabric.
 ```
 ## How do I access the capability of blocks and items?
-Fabric has got capability sys, but you can access like this.
+Fabric hasn't got capability sys, but you can access like this.
 ```java
 FluidTransferHelper.getFluidTransfer(...);
 ItemTransferHelper.getItemTransfer(...);
