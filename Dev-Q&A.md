@@ -9,7 +9,7 @@ They notify all listeners of internal changes to improve performance.
 
 Parameters include `io` and `capabilityIO`:
 * `io`: Whether it is regarded as input or output during recipe processing?
-* `caabilityIO`: Whether layer can use hopper, pipe interacte storage?
+* `caabilityIO`: Whether player can use hopper, pipe interacte storage?
 
 **NOTE:** In general, they are created as `final` fields (That's what we need for a syncdata system), set their base arguments in the constructor (you can pass args for subclasses to modify). 
 
