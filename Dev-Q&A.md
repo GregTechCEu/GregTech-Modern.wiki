@@ -155,3 +155,22 @@ GTCapabilityHelper.getElectricItem(...)
 GTCapabilityHelper.getEnergyContainer(...)
 ```
 
+## `@RequireRerender`
+When the annotated fields updated (synced from server) will schedule chunk rendering update. 
+```java
+@DescSynced @RequireRerender
+protected boolean autoOutputItems;
+```
+
+## `@UpdateListener`
+When the annotated fields updated (synced from server) will call the listener method.
+```java
+@DescSynced @UpdateListener(methodName = "onTransformUpdated")
+private boolean isTransformUp;
+
+@SuppressWarnings("unused")
+private void onTransformUpdated(boolean newValue, boolean oldValue) {
+    scheduleRenderUpdate();
+    updateEnergyContainer(newValue);
+}
+```
